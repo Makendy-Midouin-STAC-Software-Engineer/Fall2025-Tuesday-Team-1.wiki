@@ -3,25 +3,6 @@
 
 ## Compare Monthly Sales
 ```mermaid
-sequenceDiagram 
-     actor Owner as Restaurant Owner 
-     participant Client as Client Side 
-     participant Server as Server Side 
-     participant DB as Database 
-   
-     Owner->>Client: Select "Compare Monthly Sales" 
-     Client->>Server: Request sales data (selected month) 
-     Server->>DB: Query sales for Owner + Similar Restaurants 
-     DB-->>Server: Return sales dataset 
-     alt Competitor data available 
-        Server-->>Client: Send processed comparison data 
-        Client-->>Owner: Display chart comparing my sales to similar restaurants 
-     else Competitor data missing/incomplete       
-        Server-->>Client: Send "Not enough data for comparison" 
-        Client-->>Owner: Display message "Not enough data for comparison"
-     end
-```
-```mermaid
 sequenceDiagram
     actor Owner as Restaurant Owner
     participant ClientUI as Client UI
@@ -35,6 +16,7 @@ sequenceDiagram
     Server-->>ClientUI: Send processed comparison data OR "Not enough data"
     ClientUI-->>Owner: Display chart or message
 ```
+
 ## View Customer Feedback Trends
 ```mermaid
 sequenceDiagram
