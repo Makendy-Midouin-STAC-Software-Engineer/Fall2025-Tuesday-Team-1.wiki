@@ -253,4 +253,31 @@ sequenceDiagram
     Client-->>Consumer: Display outbreak resolved update
 ```
 ## View History of Health and Rating Change
-<img width="3840" height="2910" alt="View History of Health and Rating Change" src="https://github.com/user-attachments/assets/c3132ea3-69dc-4c17-a9f2-11139f01e9d6" />
+```mermaid
+sequenceDiagram
+    actor Consumer as Client
+    participant Client as Client Side
+    participant Server as Server Side
+    participant DB as Database
+
+    Consumer->>Client: Open "Notification History"
+    Client->>Server: Request history
+    Server->>DB: Query health & rating history for followed restaurants
+    DB-->>Server: Return history data
+
+    alt History exists
+        Server->>Client: Forward history data
+        Client->>Consumer: Display history list
+    else No history available
+        Server->>Client: Send "No notifications available yet"
+        Client->>Consumer: Display empty message
+    end
+
+    %% Optional filtering within history
+    Consumer->>Client: Apply filters (date range, type)
+    Client->>Server: Request filtered history
+    Server->>DB: Query filtered history
+    DB-->>Server: Return filtered results
+    Server->>Client: Forward filtered data
+    Client->>Consumer: Update history view
+```
