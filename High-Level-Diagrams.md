@@ -18,7 +18,8 @@ sequenceDiagram
         Client-->>Owner: Display chart comparing my sales to similar restaurants 
      else Competitor data missing/incomplete       
         Server-->>Client: Send "Not enough data for comparison" 
-        Client-->>Owner: Display message "Not enough data for comparison" end
+        Client-->>Owner: Display message "Not enough data for comparison"
+     end
 ```
 
 ## View Customer Feedback Trends
