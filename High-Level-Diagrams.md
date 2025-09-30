@@ -179,7 +179,7 @@ sequenceDiagram
 ## Save Favorite Restaurants
 ```mermaid
 sequenceDiagram
-    actor Client
+    actor Consumer
     participant Client as Client Side
     participant Server as Server
     participant DB as Database
