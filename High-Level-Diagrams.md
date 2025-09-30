@@ -2,6 +2,7 @@
 <img width="1536" height="1024" alt="ChatGPT Image Sep 29, 2025, 04_36_53 PM" src="https://github.com/user-attachments/assets/c87bd67e-8228-43f4-883b-73c0eb1f655b" />
 
 ## Compare Monthly Sales
+```mermaid
 sequenceDiagram
     actor Owner as Restaurant Owner
     participant Client as Client Side
