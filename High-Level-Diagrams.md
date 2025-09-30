@@ -21,7 +21,20 @@ sequenceDiagram
         Client-->>Owner: Display message "Not enough data for comparison"
      end
 ```
+```mermaid
+sequenceDiagram
+    actor Owner as Restaurant Owner
+    participant ClientUI as Client UI
+    participant Server as Server Side
+    participant DB as Database
 
+    Owner->>ClientUI: Select "Compare Monthly Sales"
+    ClientUI->>Server: Request sales data (selected month)
+    Server->>DB: Query sales for Owner + Similar Restaurants
+    DB-->>Server: Return sales dataset
+    Server-->>ClientUI: Send processed comparison data OR "Not enough data"
+    ClientUI-->>Owner: Display chart or message
+```
 ## View Customer Feedback Trends
 ```mermaid
 sequenceDiagram
