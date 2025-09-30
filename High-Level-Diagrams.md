@@ -76,41 +76,41 @@ sequenceDiagram
     end
 ```
 
-# Consumer 
+# Diner 
 <img width="1536" height="1024" alt="ChatGPT Image Sep 29, 2025, 04_38_03 PM" src="https://github.com/user-attachments/assets/bc9b1c7d-e845-452f-afac-f9a095840880" />
 
 ## Search for Restaurants by Name
 ```mermaid
 sequenceDiagram
-    actor Consumer
+    actor Diner
     participant Client as Client Side
     participant Server as Server
     participant DB as Database
 
-    Consumer->>Client: Enter restaurant name in search bar
+    Diner->>Client: Enter restaurant name in search bar
     Client->>Server: Send search query
     Server->>DB: Query restaurants matching name
     DB-->>Server: Return matching restaurants
 
     alt Matches found
         Server-->>Client: Send restaurant results
-        Client-->>Consumer: Display search results with ratings/reviews
+        Client-->>Diner: Display search results with ratings/reviews
     else No matches
         Server-->>Client: Send "No restaurants found"
-        Client-->>Consumer: Display message "No restaurants found"
+        Client-->>Diner: Display message "No restaurants found"
     end
 ```
 
 ## Filter Restaurants
 ```mermaid
 sequenceDiagram
-    actor Consumer
+    actor Diner
     participant Client as Client Sode
     participant Server as Server
     participant DB as Database
     participant Geo as Geolocation Service
 
-    Consumer->>Client: Apply filters (cuisine, location/distance)
+    Diner->>Client: Apply filters (cuisine, location/distance)
     
     alt Location filter applied
         Client->>Geo: Request user's location
@@ -125,71 +125,71 @@ sequenceDiagram
 
     alt Results found
         Server-->>Client: Send filtered restaurants
-        Client-->>Consumer: Display results with ratings, distance, etc.
+        Client-->>Diner: Display results with ratings, distance, etc.
     else No results
         Server-->>Client: Send "No restaurants match this filter"
-        Client-->>Consumer: Display message
+        Client-->>Diner: Display message
     end
 ```
 
 ## View Restaurant Details
 ```mermaid
 sequenceDiagram
-    actor Consumer
+    actor Diner
     participant Client as Client Side
     participant Server as Server
     participant DB as Database
 
-    Consumer->>Client: Click on restaurant from search/filter results
+    Diner->>Client: Click on restaurant from search/filter results
     Client->>Server: Request restaurant details
     Server->>DB: Query restaurant info (name, hours, menu, contact, reviews)
     DB-->>Server: Return detailed info
 
     alt All details available
         Server-->>Client: Send restaurant details
-        Client-->>Consumer: Display restaurant page with name, reviews, hours, location, other info
+        Client-->>Diner: Display restaurant page with name, reviews, hours, location, other info
     else Some details missing
         Server-->>Client: Send available details
-        Client-->>Consumer: Display available info with placeholders for missing data
+        Client-->>Diner: Display available info with placeholders for missing data
     end
 
-    Consumer->>Client: Use back button or link
-    Client-->>Consumer: Navigate back to search/filter results without losing state
+    Diner->>Client: Use back button or link
+    Client-->>Diner: Navigate back to search/filter results without losing state
 ```
 
 ## Save Favorite Restaurants
 ```mermaid
 sequenceDiagram
-    actor Consumer
+    actor Diner
     participant Client as Client Side
     participant Server as Server
     participant DB as Database
 
-    Consumer->>Client: Click "Follow"/"Subscribe" on restaurant details page
+    Diner->>Client: Click "Follow"/"Subscribe" on restaurant details page
     Client->>Server: Send subscription request
 
     alt User logged in
         Server->>DB: Add restaurant to user's followed list
         DB-->>Server: Confirm subscription success
         Server-->>Client: Send confirmation
-        Client-->>Consumer: Display "Restaurant added to Followed Restaurants"
+        Client-->>Diner: Display "Restaurant added to Followed Restaurants"
     else User not logged in
         Server-->>Client: Send "Login required"
-        Client-->>Consumer: Display login prompt
+        Client-->>Diner: Display login prompt
     end
 
-    Consumer->>Client: Click "Unfollow" for a followed restaurant
+    Diner->>Client: Click "Unfollow" for a followed restaurant
     Client->>Server: Send unsubscribe request
 
     alt User logged in
         Server->>DB: Remove restaurant from followed list
         DB-->>Server: Confirm removal
         Server-->>Client: Send confirmation
-        Client-->>Consumer: Display "Restaurant removed from Followed Restaurants"
+        Client-->>Diner: Display "Restaurant removed from Followed Restaurants"
         Note over Client,Consumer: Notifications for this restaurant stop
     else User not logged in
         Server-->>Client: Send "Login required"
-        Client-->>Consumer: Display login prompt
+        Client-->>Diner: Display login prompt
     end
 ```
 
