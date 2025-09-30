@@ -179,7 +179,7 @@ sequenceDiagram
 ## Save Favorite Restaurants
 ```mermaid
 sequenceDiagram
-    actor Consumer as User
+    actor Client
     participant Client as Client Side
     participant Server as Server
     participant DB as Database
@@ -216,7 +216,7 @@ sequenceDiagram
 ## Notification for Health Rating Change
 ```mermaid
 sequenceDiagram
-  actor Consumer as Consumer
+  actor Consumer as Client
   participant Client as Client Side
   participant Server as Server Side
   participant HealthData as Health Data Source
@@ -241,7 +241,7 @@ sequenceDiagram
 ## Notification when a Health Outbreak is Reported
 ```mermaid
 sequenceDiagram
-    actor Consumer as Consumer
+    actor Consumer as Client
     participant Client as Client Side
     participant Server as Server Side
     participant HealthData as Health Data Source
@@ -274,7 +274,7 @@ sequenceDiagram
 ## View History of Health and Rating Change
 ```mermaid
 sequenceDiagram
-    actor Consumer as Consumer
+    actor Consumer as Client
     participant Client as Client Side
     participant Server as Server Side
     participant DB as Database
