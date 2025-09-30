@@ -2,8 +2,7 @@
 <img width="1536" height="1024" alt="ChatGPT Image Sep 29, 2025, 04_36_53 PM" src="https://github.com/user-attachments/assets/c87bd67e-8228-43f4-883b-73c0eb1f655b" />
 
 ## Compare Monthly Sales
-<img width="1536" height="1024" alt="ChatGPT Image Sep 30, 2025, 04_25_49 PM" src="https://github.com/user-attachments/assets/653451d4-ebe1-4812-80f4-bc228c8acb83" />
-
+<img width="1536" height="1024" alt="ChatGPT Image Sep 30, 2025 at 04_33_11 PM" src="https://github.com/user-attachments/assets/5c032aa8-fe9d-4f13-8749-3dd7e9d25bb7" />
 
 ## View Customer Feedback Trends
 ```mermaid
