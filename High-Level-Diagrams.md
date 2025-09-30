@@ -21,6 +21,7 @@ sequenceDiagram
         Server-->>Client: Send "Not enough data for comparison"
         Client-->>Owner: Display message "Not enough data for comparison"
     end
+```
 
 ## View Customer Feedback Trends
 ```mermaid
