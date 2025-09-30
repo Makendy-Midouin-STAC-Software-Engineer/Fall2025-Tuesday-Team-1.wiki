@@ -6,26 +6,8 @@
 
 
 ## View Customer Feedback Trends
-```mermaid
-sequenceDiagram
-    actor Owner as Restaurant Owner
-    participant Client as Client Side
-    participant Server as Server Side
-    participant DB as Database
+<img width="1536" height="1024" alt="ChatGPT Image Sep 30, 2025, 04_08_32 PM" src="https://github.com/user-attachments/assets/91469faa-ff92-48d2-973f-873bd39a3223" />
 
-    Owner->>Client: Apply filters (location, cuisine, price range, date range)
-    Client->>Server: Send filter parameters
-    Server->>DB: Query filtered feedback
-    DB-->>Server: Return filtered dataset
-
-    alt Feedback available
-        Server-->>Client: Send feedback trends
-        Client-->>Owner: Display trend chart with positive/negative themes
-    else No feedback available
-        Server-->>Client: Send "No feedback available for this period"
-        Client-->>Owner: Display message "No feedback available for this period"
-    end
-```
 
 ## Filter Performance Metrics
 ```mermaid
