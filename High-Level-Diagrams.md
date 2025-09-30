@@ -98,7 +98,7 @@ sequenceDiagram
 # Consumer 
 <img width="1536" height="1024" alt="ChatGPT Image Sep 29, 2025, 04_38_03 PM" src="https://github.com/user-attachments/assets/bc9b1c7d-e845-452f-afac-f9a095840880" />
 
-### Search for Restaurants by Name
+## Search for Restaurants by Name
 ```mermaid
 sequenceDiagram
     actor Consumer
