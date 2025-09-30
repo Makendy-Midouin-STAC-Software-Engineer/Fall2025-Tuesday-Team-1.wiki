@@ -2,12 +2,29 @@
 <img width="1536" height="1024" alt="ChatGPT Image Sep 29, 2025, 04_36_53 PM" src="https://github.com/user-attachments/assets/c87bd67e-8228-43f4-883b-73c0eb1f655b" />
 
 ## Compare Monthly Sales
-<img width="1536" height="1024" alt="ChatGPT Image Sep 30, 2025, 04_08_32 PM" src="https://github.com/user-attachments/assets/c82321d2-30cb-4b7a-88a3-ba812a151480" />
+sequenceDiagram actor Owner as Restaurant Owner participant Client as Client Side participant Server as Server Side participant DB as Database Owner->>Client: Select "Compare Monthly Sales" Client->>Server: Request sales data (selected month) Server->>DB: Query sales for Owner + Similar Restaurants DB-->>Server: Return sales dataset alt Competitor data available Server-->>Client: Send processed comparison data Client-->>Owner: Display chart comparing my sales to similar restaurants else Competitor data missing/incomplete Server-->>Client: Send "Not enough data for comparison" Client-->>Owner: Display message "Not enough data for comparison" end
 
 
 ## View Customer Feedback Trends
-<img width="1536" height="1024" alt="ChatGPT Image Sep 30, 2025, 04_08_32 PM" src="https://github.com/user-attachments/assets/91469faa-ff92-48d2-973f-873bd39a3223" />
 
+sequenceDiagram
+    actor Owner as Restaurant Owner
+    participant Client as Client Side
+    participant Server as Server Side
+    participant DB as Database
+
+    Owner->>Client: Apply filters (location, cuisine, price range, date range)
+    Client->>Server: Send filter parameters
+    Server->>DB: Query filtered feedback
+    DB-->>Server: Return filtered dataset
+
+    alt Feedback available
+        Server-->>Client: Send feedback trends
+        Client-->>Owner: Display trend chart with positive/negative themes
+    else No feedback available
+        Server-->>Client: Send "No feedback available for this period"
+        Client-->>Owner: Display message "No feedback available for this period"
+    end
 
 ## Filter Performance Metrics
 ```mermaid
