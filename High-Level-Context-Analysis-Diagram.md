@@ -22,7 +22,7 @@ The NYC Restaurant Health Inspection Explorer is a web app that simplifies acces
 Based on our context analysis, we've identified these major functionality areas:
 
 1. Owner: As a restaurant owner, I want insights into how my restaurant compares to others in the area, so that I can evaluate my performance and identify opportunities for improvement.
-2. Consumer: As a consumer, I want to search for restaurants so that I can easily find and view their information.
+2. Diner: As a consumer, I want to search for restaurants so that I can easily find and view their information.
 3. Client: As a consumer, I want to stay informed about important changes at the restaurants I frequent, such as health outbreaks or rating updates, so that I can make safe and informed dining choices.
 
 ## Information Flows
